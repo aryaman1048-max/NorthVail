@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue-electric: #2563EB;
+  --blue-electric-light: #3B82F6;
+  --blue-glow: rgba(37, 99, 235, 0.15);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #FAFAFA;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2563EB;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 lg:py-32;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-white to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .blue-gradient-text {
+    @apply bg-gradient-to-r from-blue-electric-light to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .card-glass {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl;
+    backdrop-filter: blur(8px);
+  }
+
+  .card-glass-hover {
+    @apply card-glass transition-all duration-300 hover:border-blue-electric/40 hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-blue-electric text-white font-semibold rounded-xl
+           hover:bg-blue-electric-light active:scale-95
+           transition-all duration-200 shadow-blue-sm hover:shadow-blue-md;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-transparent text-white font-semibold rounded-xl
+           border border-gray-700 hover:border-blue-electric/60 hover:bg-gray-900
+           transition-all duration-200;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-blue-electric font-semibold text-sm
+           tracking-widest uppercase mb-4;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-lg leading-relaxed max-w-2xl;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
